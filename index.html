@@ -27,10 +27,9 @@ var URL_="https://script.google.com/macros/s/AKfycbyOar8qOf9kmNPXP2YIm6F1VWSgUSx
 var app=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 if(app){
-  var h=document.getElementById("hint"),n=3;
-  h.textContent="3초 뒤 자동으로 열려요";
-  var t=setInterval(function(){n--;if(n>0){h.textContent=n+"초 뒤 자동으로 열려요"}else{clearInterval(t);location.replace(URL_)}},1000);
-  document.getElementById("go").addEventListener("click",function(){clearInterval(t)});
+  document.getElementById("go").style.display="none";
+  document.getElementById("hint").textContent="가계부를 여는 중…";
+  setTimeout(function(){location.replace(URL_)},3000);
 }
 var ev;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;document.getElementById("inst").style.display="block"});
