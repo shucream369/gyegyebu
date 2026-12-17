@@ -10,17 +10,29 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 html,body{height:100%;margin:0;background:#1f5c46;color:#fff;font-family:system-ui,sans-serif}
-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:0 24px;box-sizing:border-box}
 img{width:96px;height:96px;border-radius:22px}
-a{color:#fff;border:1px solid #ffffff66;border-radius:12px;padding:12px 22px;text-decoration:none;font-size:16px}
+a,button{color:#fff;background:none;border:1px solid #ffffff66;border-radius:12px;padding:13px 24px;text-decoration:none;font-size:16px;font-family:inherit}
+#inst{display:none;background:#fff;color:#1f5c46;border-color:#fff;font-weight:700}
+p{margin:0;font-size:13px;line-height:1.6;opacity:.8}
 </style>
 </head>
 <body>
 <img src="icon-192.png" alt="">
 <a id="go" href="https://script.google.com/macros/s/AKfycbyOar8qOf9kmNPXP2YIm6F1VWSgUSxgjKfKRllDc6rPFjm9PDxUlC0PRD3qAnAUpWUq/exec">가계부 열기</a>
+<button id="inst" type="button">홈 화면에 설치</button>
+<p id="hint">설치하려면 이 화면에서 메뉴(⋮) → 앱 설치</p>
 <script>
+var URL_="https://script.google.com/macros/s/AKfycbyOar8qOf9kmNPXP2YIm6F1VWSgUSxgjKfKRllDc6rPFjm9PDxUlC0PRD3qAnAUpWUq/exec";
+var app=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
-setTimeout(function(){location.replace("https://script.google.com/macros/s/AKfycbyOar8qOf9kmNPXP2YIm6F1VWSgUSxgjKfKRllDc6rPFjm9PDxUlC0PRD3qAnAUpWUq/exec")},400);
+if(app){
+  document.getElementById("hint").style.display="none";
+  setTimeout(function(){location.replace(URL_)},300);
+}
+var ev;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;document.getElementById("inst").style.display="block"});
+document.getElementById("inst").onclick=function(){if(ev){ev.prompt()}};
 </script>
 </body>
 </html>
