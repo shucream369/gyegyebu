@@ -29,7 +29,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
 if(app){
   document.getElementById("go").style.display="none";
   document.getElementById("hint").textContent="가계부를 여는 중…";
-  setTimeout(function(){location.replace(URL_)},3000);
+  setTimeout(function(){location.replace(URL_)},1000);
 }
 var ev;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;document.getElementById("inst").style.display="block"});
